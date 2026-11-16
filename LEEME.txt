@@ -1,0 +1,18 @@
+EPP CHECK v10 — CORRECCIÓN DE RECORDATORIOS
+
+- Botón de recordatorio abre Google Calendar con fecha, título y descripción preparados.
+- El estudiante DEBE comprobar la notificación y guardar el evento en Calendar.
+- Alternativa: descargar .ics e importarlo manualmente.
+- La app web no puede configurar directamente la alarma de la app Reloj de todos los teléfonos.
+- La alerta inmediata al pulsar No lo tengo se conserva.
+- Conserva funciones matemáticas, clave local, escáner DEMO y horarios.
+- Para cámara y clave usar HTTPS (GitHub Pages).
+- Comprobar notificaciones activadas en el calendario del celular.
+- EPP orientativos: validar con el docente.
+
+
+VERSION 11 - VISTA DE ESTUDIANTE
+- Se ocultó por completo el panel "Matemáticas de EPP Check" y su acceso en la barra inferior.
+- Las operaciones matemáticas siguen implementadas en matematicas.js para la lógica del checklist.
+- Las fórmulas se explican solo en la presentación ABPro, no a los usuarios de la app.
+- Se conservan alertas, calendario, WhatsApp, correo, escáner DEMO, acceso y horarios.
