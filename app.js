@@ -36,3 +36,18 @@ document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();s
 $('previewScan').onclick=()=>{if(!$('accept').checked){showPage('convivencia');$('accept').focus();return;}$('scan').click();};
 $('openShare').onclick=()=>{$('sharePanel').hidden=!$('sharePanel').hidden;};
 showPage('inicio');
+
+// Panel docente de demostración: reutiliza EvaluacionEPP sin cambiar sus reglas.
+options($('teacherLab'));
+function renderTeacher(){
+ const n=labs[+$('teacherLab').value][1].length, day=$('teacherShift').selectedIndex;
+ const rows=Array.from({length:20},(_,i)=>new EvaluacionEPP(n,((i+day*3)%20)<14?n:((i+day*3)%20)<17?n-1:0));
+ const counts={verde:0,amarillo:0,rojo:0};rows.forEach(e=>counts[e.alerta()]++);
+ $('teacherStats').innerHTML=[['Estudiantes',rows.length],['Lista completa',counts.verde],['EPP incompletos',counts.amarillo],['Alerta roja',counts.rojo]].map(([label,v])=>`<div><small>${label}</small><strong>${v}</strong></div>`).join('');
+ $('teacherOverview').innerHTML='<h3>Estado del curso</h3>'+Object.entries(counts).map(([a,v])=>`<div class="teacherBar"><strong>${a.toUpperCase()} · ${v}</strong><progress class="${a}" max="20" value="${v}"></progress></div>`).join('')+'<p>Resultados de ejemplo calculados con las mismas funciones del estudiante.</p>';
+ $('teacherList').innerHTML='<h3>Estudiantes ficticios</h3>'+rows.map((e,i)=>`<div class="teacherRow"><span class="teacherDot ${e.alerta()}"></span><div><strong>Estudiante ${String(i+1).padStart(2,'0')}</strong><small>${e.alerta().toUpperCase()} · ${e.faltantes()} EPP faltantes</small></div><b>${fmt(e.porcentaje())}%</b></div>`).join('');
+}
+function teacherTab(list){$('teacherList').hidden=!list;$('teacherOverview').hidden=list;$('teacherSummary').classList.toggle('secondary',list);$('teacherListButton').classList.toggle('secondary',!list);}
+$('teacherOpen').onclick=()=>{$('auth').hidden=true;$('teacher').hidden=false;$('teacherLab').selectedIndex=0;$('teacherShift').selectedIndex=0;teacherTab(false);renderTeacher();window.scrollTo(0,0);};
+$('teacherBack').onclick=()=>{$('teacher').hidden=true;authView();window.scrollTo(0,0);};
+$('teacherLab').onchange=renderTeacher;$('teacherShift').onchange=renderTeacher;$('teacherSummary').onclick=()=>teacherTab(false);$('teacherListButton').onclick=()=>teacherTab(true);
